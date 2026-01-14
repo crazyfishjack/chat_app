@@ -1,0 +1,351 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>800</width>
+    <height>600</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>聊天应用</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">
+QMainWindow {
+    background-color: #f5f5f5;
+}
+
+QWidget {
+    font-family: Arial, sans-serif;
+}
+
+#leftPanel {
+    background-color: white;
+    border-right: 1px solid #e0e0e0;
+    min-width: 200px;
+    max-width: 200px;
+}
+
+#contentPanel {
+    background-color: white;
+    border: none;
+}
+
+QListWidget {
+    background-color: white;
+    border: none;
+}
+
+QListWidget::item {
+    height: 50px;
+    padding: 12px 15px;
+    border-bottom: 1px solid #eee;
+}
+
+QListWidget::item:selected {
+    background-color: white;
+    color: #333333;
+}
+
+QListWidget::item:hover {
+    background-color: #f5f5f5;
+}
+
+#emptyLabel {
+    font-size: 16px;
+    color: #bbb;
+    qproperty-alignment: AlignCenter;
+}
+
+#addContactButton {
+    background-color: #ffffff;
+    color: #333333;
+    border: 1px solid #e0e0e0;
+    border-radius: 4px;
+    padding: 8px 16px;
+    margin: 8px;
+}
+
+#addContactButton:hover {
+    background-color: #f5f5f5;
+}
+   </string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="mainLayout">
+    <property name="spacing">
+     <number>0</number>
+    </property>
+    <item>
+     <widget class="QFrame" name="topPanel">
+      <property name="frameShape">
+       <enum>QFrame::StyledPanel</enum>
+      </property>
+      <property name="frameShadow">
+       <enum>QFrame::Raised</enum>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">
+QFrame#topPanel {
+    background-color: white;
+    border-bottom: 1px solid #e0e0e0;
+    min-height: 60px;
+    max-height: 60px;
+}
+
+#usernameLabel {
+    font-size: 16px;
+    color: #333333;
+    padding-left: 10px;
+}
+       </string>
+      </property>
+      <layout class="QHBoxLayout" name="topLayout">
+       <property name="spacing">
+        <number>0</number>
+       </property>
+       <property name="leftMargin">
+        <number>10</number>
+       </property>
+       <item>
+        <widget class="QPushButton" name="avatarButton">
+         <property name="toolTip">
+          <string>用户头像</string>
+         </property>
+         <property name="text">
+          <string/>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">
+QPushButton#avatarButton {
+    background-color: #007acc;
+    color: white;
+    border: 2px solid white;
+    border-radius: 20px;
+    min-width: 40px;
+    max-width: 40px;
+    min-height: 40px;
+    max-height: 40px;
+}
+
+QPushButton#avatarButton:hover {
+    background-color: #0099ff;
+}
+          </string>
+         </property>
+         <property name="flat">
+          <bool>true</bool>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <layout class="QVBoxLayout" name="userInfoLayout">
+         <property name="spacing">
+          <number>0</number>
+         </property>
+         <property name="leftMargin">
+          <number>0</number>
+         </property>
+         <property name="topMargin">
+          <number>0</number>
+         </property>
+         <property name="rightMargin">
+          <number>0</number>
+         </property>
+         <property name="bottomMargin">
+          <number>0</number>
+         </property>
+         <item>
+          <widget class="QLabel" name="nicknameLabel">
+           <property name="text">
+            <string>昵称</string>
+           </property>
+           <property name="styleSheet">
+            <string notr="true">
+#nicknameLabel {
+    font-size: 16px;
+    font-weight: bold;
+    color: #333333;
+    padding-left: 10px;
+    padding-top: 5px;
+}
+            </string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLabel" name="usernameLabel">
+           <property name="text">
+            <string>用户名</string>
+           </property>
+           <property name="styleSheet">
+            <string notr="true">
+#usernameLabel {
+    font-size: 12px;
+    color: #666666;
+    padding-left: 10px;
+    padding-bottom: 5px;
+}
+            </string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <spacer name="horizontalSpacer">
+         <property name="orientation">
+          <enum>Qt::Horizontal</enum>
+         </property>
+         <property name="sizeType">
+          <enum>QSizePolicy::Expanding</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>40</width>
+           <height>20</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+      </layout>
+     </widget>
+    </item>
+    <item>
+     <layout class="QHBoxLayout" name="contentLayout">
+      <property name="spacing">
+       <number>0</number>
+      </property>
+      <item>
+       <widget class="QFrame" name="leftPanel">
+        <property name="frameShape">
+         <enum>QFrame::StyledPanel</enum>
+        </property>
+        <property name="frameShadow">
+         <enum>QFrame::Raised</enum>
+        </property>
+        <layout class="QVBoxLayout" name="leftLayout">
+         <property name="alignment">
+          <set>Qt::AlignTop</set>
+         </property>
+         <property name="spacing">
+          <number>0</number>
+         </property>
+         <!-- 添加好友按钮 -->
+         <item>
+          <widget class="QPushButton" name="addFriendButton">
+           <property name="toolTip">
+            <string>添加好友</string>
+           </property>
+           <property name="text">
+            <string>+ 添加好友</string>
+           </property>
+           <property name="styleSheet">
+            <string notr="true">
+QPushButton#addFriendButton {
+    background-color: #ffffff;
+    color: #333333;
+    border: 1px solid #e0e0e0;
+    border-radius: 4px;
+    padding: 8px 16px;
+    margin: 8px;
+}
+
+QPushButton#addFriendButton:hover {
+    background-color: #f5f5f5;
+}
+
+QPushButton#addFriendButton:pressed {
+    background-color: #e0e0e0;
+}
+
+QPushButton#addFriendButton.newRequest {
+    background-color: #ff4444;
+    color: white;
+    border: 1px solid #ff4444;
+}
+
+QPushButton#addFriendButton.newRequest:hover {
+    background-color: #ff6666;
+}
+
+QPushButton#addFriendButton.newRequest:pressed {
+    background-color: #ff2222;
+}
+            </string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QFrame" name="dividerFrame1">
+           <property name="frameShape">
+            <enum>QFrame::HLine</enum>
+           </property>
+           <property name="frameShadow">
+            <enum>QFrame::Sunken</enum>
+           </property>
+           <property name="styleSheet">
+            <string notr="true">background-color: #e0e0e0;</string>
+           </property>
+          </widget>
+         </item>
+         <!-- 联系人列表 -->
+         <item>
+          <widget class="QListWidget" name="contactList">
+           <property name="verticalScrollBarPolicy">
+            <enum>Qt::ScrollBarAlwaysOn</enum>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+      <item>
+       <widget class="QFrame" name="contentPanel">
+        <property name="frameShape">
+         <enum>QFrame::StyledPanel</enum>
+        </property>
+        <property name="frameShadow">
+         <enum>QFrame::Raised</enum>
+        </property>
+        <layout class="QVBoxLayout" name="contentPanelLayout">
+         <property name="spacing">
+          <number>0</number>
+         </property>
+         <item>
+          <widget class="QListWidget" name="messageList"/>
+         </item>
+        </layout>
+       </widget>
+      </item>
+     </layout>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QMenuBar" name="menubar">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>0</y>
+     <width>800</width>
+     <height>25</height>
+    </rect>
+   </property>
+  </widget>
+  <widget class="QStatusBar" name="statusbar"/>
+
+ </widget>
+ <resources/>
+ <connections>
+  <connection>
+   <sender>avatarButton</sender>
+   <signal>clicked()</signal>
+   <receiver>MainWindow</receiver>
+   <slot>on_avatarButton_clicked()</slot>
+  </connection>
+ </connections>
+</ui>
